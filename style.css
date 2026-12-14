@@ -1,0 +1,217 @@
+/* ---------- Цвета: светлая тема ---------- */
+:root {
+  --bg: #fff6e9;
+  --text: #2b1a2f;
+  --card: #ffffff;
+  --accent: #e8365d;
+  --accent-2: #1f3a93;
+  --border: #f0dcc4;
+}
+
+/* ---------- Цвета: тёмная тема ---------- */
+[data-theme="dark"] {
+  --bg: #1d1224;
+  --text: #fdf1e3;
+  --card: #2a1a33;
+  --accent: #ff6b8b;
+  --accent-2: #8fa8ff;
+  --border: #3d2a48;
+}
+
+/* ---------- Базовые стили ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  transition: background 0.4s, color 0.4s;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--accent-2);
+}
+
+/* ---------- Шапка ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.logo {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+.theme-toggle {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.3s, background 0.4s;
+}
+
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* ---------- Разделы ---------- */
+.section {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.section p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Навыки ---------- */
+.skills-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.skills-list li {
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-weight: 600;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.skills-list li:hover {
+  transform: translateY(-4px);
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Контакты ---------- */
+#contacts a {
+  display: inline-block;
+  margin: 0 1rem 1rem 0;
+  padding: 0.8rem 1.8rem;
+  background: var(--accent-2);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+#contacts a:hover {
+  background: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* ---------- Анимация появления ---------- */
+/* ---------- Появление при прокрутке ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Для тех, у кого в системе отключены анимации */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Появление при прокрутке ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Телефоны ---------- */
+@media (max-width: 600px) {
+  .header {
+    padding: 0.8rem 1rem;
+  }
+  .nav {
+    gap: 0.8rem;
+    font-size: 0.9rem;
+  }
+  .section {
+    padding: 3rem 1.2rem;
+  }
+}
